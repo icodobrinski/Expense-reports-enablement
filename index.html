@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payhawk — Aggregated Expense Report Export</title>
+<title>See how each transaction ends up in the ERP for this multi-currency scenario</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0f0f1a;color:#fff;overflow:hidden;height:100vh;width:100vw}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#072928;color:#fff;overflow:hidden;height:100vh;width:100vw}
 
 /* --- Slides --- */
 .slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 80px;opacity:0;pointer-events:none;transition:opacity 0.5s ease}
@@ -19,16 +19,16 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#0f0f1
 /* --- Fixed chrome --- */
 .slide-number{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,0.3);letter-spacing:4px;z-index:100}
 .controls{position:fixed;bottom:25px;right:40px;display:flex;gap:12px;z-index:100}
-.controls button{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#fff;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:13px;transition:background 0.2s;font-family:inherit}
-.controls button:hover{background:rgba(255,255,255,0.15)}
-.controls button.auto-active{background:rgba(67,97,238,0.4);border-color:rgba(67,97,238,0.6)}
+.controls button{background:#a2ee86;border:1px solid #a2ee86;color:#000;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:13px;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease,box-shadow 0.22s ease,filter 0.22s ease;font-family:inherit}
+.controls button:hover{background:#c2ffab;border-color:#c2ffab;transform:translateY(-2px) scale(1.03);box-shadow:0 10px 24px rgba(162,238,134,0.28);filter:saturate(1.08)}
+.controls button.auto-active{background:#8ad56f;border-color:#8ad56f}
 .progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#4361ee,#4cc9f0);transition:width 0.4s ease;z-index:100}
 .grid-bg{position:fixed;top:0;left:0;width:100%;height:100%;opacity:0.03;background-image:linear-gradient(rgba(255,255,255,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.5) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;z-index:0}
 
 /* --- Typography --- */
-h1{font-size:48px;font-weight:600;margin-bottom:16px;line-height:1.2}
-h2{font-size:36px;font-weight:600;margin-bottom:20px;line-height:1.2}
-h3{font-size:24px;font-weight:500;margin-bottom:16px;color:rgba(255,255,255,0.7)}
+h1{font-size:48px;font-weight:600;margin-bottom:16px;line-height:1.2;color:#fff}
+h2{font-size:36px;font-weight:600;margin-bottom:20px;line-height:1.2;color:#fff}
+h3{font-size:24px;font-weight:500;margin-bottom:16px;color:rgba(255,255,255,0.72)}
 p{font-size:20px;line-height:1.7;color:rgba(255,255,255,0.8);max-width:900px;text-align:center}
 .subtitle{font-size:22px;color:rgba(255,255,255,0.5);margin-top:12px;letter-spacing:2px}
 .section-label{font-size:12px;letter-spacing:4px;color:rgba(255,255,255,0.3);margin-bottom:16px;text-transform:uppercase}
@@ -73,20 +73,27 @@ p{font-size:20px;line-height:1.7;color:rgba(255,255,255,0.8);max-width:900px;tex
 
 /* ======== INTERACTIVE DEEP DIVE (embedded in slide) ======== */
 .dd-wrap{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center}
+.dd-intro{width:100%;max-width:720px;margin:0 0 18px;text-align:center}
+.dd-hint{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid rgba(76,201,240,0.28);background:rgba(76,201,240,0.08);color:rgba(255,255,255,0.78);font-size:13px;letter-spacing:0.4px;box-shadow:0 0 0 1px rgba(76,201,240,0.06) inset}
+.dd-hint strong{color:#4cc9f0;font-weight:600}
+.dd-hint .tap-dot{width:8px;height:8px;border-radius:50%;background:#4cc9f0;box-shadow:0 0 0 rgba(76,201,240,0.55);animation:tapPulse 1.6s ease-out infinite}
 .dd-nav{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;justify-content:center}
-.dd-btn{padding:7px 14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.45);font-size:12px;cursor:pointer;transition:all 0.25s;font-family:inherit}
-.dd-btn:hover{border-color:rgba(255,255,255,0.2);color:#fff}
-.dd-btn.active{background:rgba(67,97,238,0.25);border-color:rgba(67,97,238,0.5);color:#fff}
-.dd-btn.done{background:rgba(6,214,160,0.15);border-color:rgba(6,214,160,0.3);color:#06d6a0}
+.dd-btn{padding:7px 14px;border-radius:16px;border:1px solid #a2ee86;background:#a2ee86;color:#000;font-size:12px;cursor:pointer;transition:background 0.25s ease,border-color 0.25s ease,transform 0.25s ease,box-shadow 0.25s ease,filter 0.25s ease;font-family:inherit;position:relative}
+.dd-btn::after{content:'Call to action';position:absolute;top:-16px;right:2px;padding:5px 10px;border-radius:999px;background:#d6ffc8;border:1px solid #a2ee86;color:#000;font-size:11px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(6px) scale(0.96);box-shadow:0 10px 24px rgba(162,238,134,0.22);transition:opacity 0.2s ease,transform 0.2s ease}
+.dd-btn:hover{border-color:#c2ffab;background:#c2ffab;color:#000;transform:translateY(-2px) scale(1.03);box-shadow:0 10px 24px rgba(162,238,134,0.28);filter:saturate(1.08)}
+.dd-btn:hover::after,.dd-btn.active::after{opacity:1;transform:translateY(0) scale(1)}
+.dd-btn.active{background:#8ad56f;border-color:#8ad56f;color:#000}
+.dd-btn.done{background:#b1f29a;border-color:#b1f29a;color:#000}
 .dd-scene{width:100%;min-height:380px}
 .dd-panel{display:none;animation:ddFade 0.4s ease}
 .dd-panel.active{display:block}
 @keyframes ddFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tapPulse{0%{box-shadow:0 0 0 0 rgba(76,201,240,0.55)}70%{box-shadow:0 0 0 12px rgba(76,201,240,0)}100%{box-shadow:0 0 0 0 rgba(76,201,240,0)}}
 .dd-foot{display:flex;justify-content:space-between;width:100%;margin-top:16px}
-.dd-foot button{padding:7px 18px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);color:#fff;font-size:13px;cursor:pointer;font-family:inherit;transition:all 0.2s}
-.dd-foot button:hover{background:rgba(255,255,255,0.1)}
+.dd-foot button{padding:7px 18px;border-radius:8px;border:1px solid #a2ee86;background:#a2ee86;color:#000;font-size:13px;cursor:pointer;font-family:inherit;transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease,box-shadow 0.22s ease,filter 0.22s ease}
+.dd-foot button:hover{background:#c2ffab;border-color:#c2ffab;transform:translateY(-2px) scale(1.02);box-shadow:0 10px 24px rgba(162,238,134,0.28);filter:saturate(1.08)}
 .dd-foot button:disabled{opacity:0.25;cursor:default}
-.dd-foot button.dd-primary{background:rgba(67,97,238,0.3);border-color:rgba(67,97,238,0.5)}
+.dd-foot button.dd-primary{background:#8ad56f;border-color:#8ad56f}
 .narration{font-size:14px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:18px;padding:12px 16px;border-left:2px solid rgba(67,97,238,0.4);background:rgba(67,97,238,0.05);border-radius:0 8px 8px 0;text-align:left}
 .er-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;margin-bottom:14px;width:100%}
 .er-header{font-size:13px;font-weight:600;letter-spacing:1px;color:rgba(255,255,255,0.45);margin-bottom:12px;text-transform:uppercase}
@@ -222,7 +229,8 @@ p{font-size:20px;line-height:1.7;color:rgba(255,255,255,0.8);max-width:900px;tex
 <!-- S7: INTERACTIVE DEEP DIVE -->
 <div class="slide" id="s7">
   <div class="section-label fi">REAL-LIFE EXAMPLE — INTERACTIVE WALKTHROUGH</div>
-  <h2 class="fi" style="font-size:28px;margin-bottom:14px">Multi-currency clearing account flow</h2>
+  <h2 class="fi" style="font-size:28px;margin-bottom:10px;max-width:920px;text-align:center">See how each transaction ends up in the ERP for this multi-currency scenario</h2>
+  <div class="dd-intro fi"><div class="dd-hint"><span class="tap-dot"></span><span><strong>Click the step buttons</strong> to reveal how each payment flows through the ERP.</span></div></div>
   <div class="dd-wrap fi" id="deepDive">
     <div class="dd-nav" id="ddNav"></div>
     <div class="dd-scene" id="ddScene"></div>
@@ -235,7 +243,7 @@ p{font-size:20px;line-height:1.7;color:rgba(255,255,255,0.8);max-width:900px;tex
 
 <!-- S8: Role Takeaways -->
 <div class="slide" id="s8">
-  <h2 class="fi">How to use this</h2>
+  <h2 class="fi">Role Takeaways</h2>
   <div style="display:flex;gap:20px;margin-top:20px;max-width:1100px;flex-wrap:wrap;justify-content:center" class="fi">
     <div class="role-card" style="border-top:3px solid #06d6a0"><h4><span class="tag tag-sales" style="margin:0 0 8px">Sales</span></h4><p>"Payhawk carries your expense report structure all the way to the ERP." Removes the objection that grouping gets lost at export.</p></div>
     <div class="role-card" style="border-top:3px solid #4cc9f0"><h4><span class="tag tag-cs" style="margin:0 0 8px">Customer Success</span></h4><p>Proactive outreach to existing customers. Many built workarounds — this saves time, reduces errors, and opens the door to more spend through Payhawk.</p></div>
